@@ -33,7 +33,9 @@ export default async function Home() {
       <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
         <div className="flex items-center gap-4">
           <Logo />
-          <Badge variant="secondary" className="hidden sm:flex">Created by App Prototyper</Badge>
+          <Badge variant="secondary" className="hidden sm:flex">© 2025 Aditya Patil. All Rights Reserved.
+
+</Badge>
         </div>
         <Sheet>
           <SheetTrigger asChild>
