@@ -18,6 +18,47 @@ export default {
       },
     },
     extend: {
+      typography: (theme: (arg0: string) => any) => ({
+        DEFAULT: {
+          css: {
+            h1: {
+              fontWeight: '700',
+            },
+            h2: {
+              fontWeight: '600',
+            },
+            h3: {
+              fontWeight: '600',
+            },
+            strong: {
+              fontWeight: '600',
+            },
+            a: {
+              color: theme('colors.primary.DEFAULT'),
+              '&:hover': {
+                color: theme('colors.primary.DEFAULT'),
+                textDecoration: 'underline',
+              },
+            },
+             code: {
+              backgroundColor: theme('colors.muted.DEFAULT'),
+              color: theme('colors.muted.foreground'),
+              padding: '0.2rem 0.4rem',
+              borderRadius: theme('borderRadius.sm'),
+            },
+            'pre code': {
+               backgroundColor: 'transparent',
+               color: 'inherit',
+               padding: '0',
+               borderRadius: '0',
+            },
+            pre: {
+              backgroundColor: theme('colors.muted.DEFAULT'),
+              color: theme('colors.muted.foreground'),
+            },
+          },
+        },
+      }),
       fontFamily: {
         sans: ['var(--font-sans)', ...fontFamily.sans],
       },
@@ -94,5 +135,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
 } satisfies Config;
