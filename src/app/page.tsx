@@ -17,6 +17,7 @@ import { Info } from 'lucide-react';
 import { promises as fs } from 'fs';
 import path from 'path';
 import ReactMarkdown from 'react-markdown';
+import { Badge } from '@/components/ui/badge';
 
 async function getReadmeContent() {
   const readmePath = path.join(process.cwd(), 'README.md');
@@ -30,7 +31,10 @@ export default async function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
-        <Logo />
+        <div className="flex items-center gap-4">
+          <Logo />
+          <Badge variant="secondary" className="hidden sm:flex">Created by App Prototyper</Badge>
+        </div>
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline">
